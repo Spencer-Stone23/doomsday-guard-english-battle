@@ -3116,8 +3116,50 @@ dialog::backdrop {
 }
 @media (max-width: 700px) {
   .topActions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    justify-content: initial;
+    gap: 6px;
     width: 100%;
+    min-width: 0;
+  }
+  .topActions .gradePicker {
+    grid-column: span 2;
     justify-content: space-between;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+    font-size: 9px;
+  }
+  .topActions .gradePicker select,
+  .topActions .gradePicker:first-child select {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    padding: 0 16px 0 4px;
+    font-size: 10px;
+  }
+  .topActions .utility {
+    grid-column: span 2;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 3px;
+    font-size: 10px;
+  }
+  .topActions .pauseButton,
+  .topActions .startButton {
+    grid-column: span 3;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  .topActions .gradeGuide,
+  .topActions .navDivider {
+    display: none;
   }
   .utility {
     min-height: 44px;
@@ -3874,75 +3916,7 @@ body[data-map="ember"] .weatherFx::after {
   }
 }
 ;
-    /* Mobile share layout fix */
-@media (max-width: 700px) {
-  .topbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .brand,
-  .brandText {
-    min-width: 0;
-  }
-  h1 {
-    font-size: clamp(20px, 6vw, 24px);
-    letter-spacing: 1px;
-  }
-  h1 span {
-    margin-left: 6px;
-    padding-left: 8px;
-    font-size: clamp(11px, 3vw, 13px);
-    letter-spacing: 0.5px;
-  }
-  .topActions {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    align-items: stretch;
-    justify-content: initial;
-    gap: 6px;
-    width: 100%;
-    min-width: 0;
-  }
-  .topActions .gradePicker {
-    grid-column: span 2;
-    justify-content: space-between;
-    gap: 3px;
-    width: 100%;
-    min-width: 0;
-    font-size: 9px;
-  }
-  .topActions .gradePicker select,
-  .topActions .gradePicker:first-child select {
-    flex: 1 1 auto;
-    width: 0;
-    min-width: 0;
-    padding: 0 16px 0 4px;
-    font-size: 10px;
-  }
-  .topActions .utility {
-    grid-column: span 2;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-    min-height: 44px;
-    padding-inline: 3px;
-    font-size: 10px;
-  }
-  .topActions .pauseButton,
-  .topActions .startButton {
-    grid-column: span 3;
-    justify-content: center;
-    min-width: 0;
-    min-height: 44px;
-    padding-inline: 6px;
-  }
-  .topActions .gradeGuide,
-  .topActions .navDivider {
-    display: none;
-  }
-}
-</style>
+    </style>
   </head>
   <body>
     <main class="app">
