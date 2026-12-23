@@ -2997,6 +2997,36 @@ dialog::backdrop {
     gap: 10px;
     flex-wrap: wrap;
   }
+  .topActions {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .topActions .gradePicker {
+    grid-column: span 4;
+    width: 100%;
+    min-width: 0;
+  }
+  .topActions .gradePicker select,
+  .topActions .gradePicker:first-child select {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+  }
+  .topActions .utility {
+    grid-column: span 3;
+    justify-content: center;
+    min-width: 0;
+  }
+  .topActions .pauseButton,
+  .topActions .startButton {
+    grid-column: span 6;
+    justify-content: center;
+    min-width: 0;
+  }
   h1 {
     font-size: 27px;
   }
