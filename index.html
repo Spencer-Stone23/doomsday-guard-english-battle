@@ -3980,7 +3980,8 @@ body[data-map="ember"] .weatherFx::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 14px;
     padding: 20px;
     border: 0;
     border-radius: 0;
@@ -3999,6 +4000,9 @@ body[data-map="ember"] .weatherFx::after {
     text-align: center;
     animation: rotatePhoneHint 2.8s ease-in-out infinite;
   }
+  .orientationHint > div {
+    width: min(100%, 360px);
+  }
   .orientationHint strong,
   .orientationHint small {
     display: block;
@@ -4008,11 +4012,37 @@ body[data-map="ember"] .weatherFx::after {
     letter-spacing: 1px;
   }
   .orientationHint small {
-    max-width: 240px;
+    max-width: 340px;
     margin-top: 8px;
     color: #829bb9;
     font-size: 12px;
     line-height: 1.6;
+  }
+  .orientationHint .orientationAction {
+    min-width: 176px;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 11px 20px;
+    border: 1px solid #71dcff;
+    border-radius: 12px;
+    color: #071628;
+    background: linear-gradient(135deg, #b8f3ff, #55d5ff 58%, #60a5fa);
+    box-shadow: 0 0 28px #42caff55;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .orientationHint .orientationAction:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+  .orientationHint .orientationStatus {
+    min-height: 38px;
+    margin-top: 0;
+    color: #a9c1da;
+    font-size: 12px;
   }
 }
 @keyframes rotatePhoneHint {
@@ -4826,8 +4856,10 @@ body[data-map="ember"] .weatherFx::after {
         <span aria-hidden="true">↻</span>
         <div>
           <strong>手机横过来，双方和战场同时可见</strong>
-          <small>守护者在左，突围队在右，中间实时显示攻防。</small>
+          <small>守护者在左，突围队在右，中间实时显示攻防。先尝试网页横屏，若无效请开启手机自动旋转。</small>
         </div>
+        <button class="orientationAction" id="tryLandscape" type="button">尝试横屏</button>
+        <small class="orientationStatus" id="orientationStatus" role="status" aria-live="polite">如果仍是竖屏，请关闭系统的竖屏锁定，再把手机横过来。</small>
       </aside>
 
       <section class="battleBoard" aria-label="五路攻防战场">
@@ -7064,6 +7096,49 @@ $("fullscreen").onclick = async () => {
     pushFeed("全屏无法开启，请使用浏览器全屏快捷键");
   }
 };
+const orientationFallbackMessage =
+  "浏览器没有完成横屏切换。请检查手机系统的自动旋转或竖屏锁定设置，再横过手机；微信内置页仍不行时，请从右上角菜单选择在系统浏览器打开。";
+$("tryLandscape").addEventListener("click", async () => {
+  const button = $("tryLandscape");
+  const status = $("orientationStatus");
+  const orientation = window.screen && window.screen.orientation;
+  if (!orientation || typeof orientation.lock !== "function") {
+    button.textContent = "再试一次";
+    status.textContent =
+      "当前微信页面不开放网页横屏控制。请打开手机系统的自动旋转，再横过手机；也可以从右上角菜单在系统浏览器打开。";
+    return;
+  }
+
+  const alreadyFullscreen = Boolean(document.fullscreenElement);
+  button.disabled = true;
+  status.textContent = "正在请求横屏，请稍候…";
+  let enteredFullscreen = false;
+  if (!alreadyFullscreen && document.documentElement.requestFullscreen) {
+    try {
+      await document.documentElement.requestFullscreen();
+      enteredFullscreen = Boolean(document.fullscreenElement);
+    } catch {
+      enteredFullscreen = false;
+    }
+  }
+
+  try {
+    await orientation.lock("landscape");
+    button.textContent = "已请求横屏";
+    status.textContent =
+      "浏览器已接受横屏请求。若画面仍是竖屏，请检查手机系统的自动旋转设置。";
+  } catch {
+    if (!alreadyFullscreen && enteredFullscreen) {
+      button.textContent = "锁定横屏";
+      status.textContent = "浏览器已进入全屏，请再点一次“锁定横屏”完成方向请求。";
+    } else {
+      button.textContent = "再试一次";
+      status.textContent = orientationFallbackMessage;
+    }
+  } finally {
+    button.disabled = false;
+  }
+});
 document.addEventListener("fullscreenchange", () =>
   setText("fullscreenLabel", document.fullscreenElement ? "退出全屏" : "全屏"),
 );
