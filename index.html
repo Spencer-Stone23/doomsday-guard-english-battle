@@ -3969,6 +3969,782 @@ body[data-map="ember"] .weatherFx::after {
     display: none;
   }
 }
+.orientationHint {
+  display: none;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .orientationHint {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    border: 0;
+    border-radius: 0;
+    color: #c8edff;
+    background:
+      radial-gradient(ellipse at 50% 44%, #1c4267e8, #0a1025f2 63%),
+      #080e21f5;
+    box-shadow: inset 0 0 90px #48c9ff12;
+    backdrop-filter: blur(16px);
+  }
+  .orientationHint > span {
+    flex: 0 0 auto;
+    color: #7ceaff;
+    font-size: clamp(40px, 11vw, 64px);
+    line-height: 1;
+    text-align: center;
+    animation: rotatePhoneHint 2.8s ease-in-out infinite;
+  }
+  .orientationHint strong,
+  .orientationHint small {
+    display: block;
+  }
+  .orientationHint strong {
+    font-size: clamp(18px, 5vw, 24px);
+    letter-spacing: 1px;
+  }
+  .orientationHint small {
+    max-width: 240px;
+    margin-top: 8px;
+    color: #829bb9;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+@keyframes rotatePhoneHint {
+  0%,
+  22% {
+    transform: rotate(0deg);
+  }
+  58%,
+  76% {
+    transform: rotate(90deg);
+  }
+  100% {
+    transform: rotate(90deg);
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 540px),
+       (orientation: landscape) and (pointer: coarse) and (max-height: 850px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.24fr) minmax(0, 0.88fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 7px;
+    width: min(100%, 1600px);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 3px)
+      max(7px, env(safe-area-inset-right, 0px))
+      calc(env(safe-area-inset-bottom, 0px) + 3px)
+      max(7px, env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+  }
+  .topbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 34px;
+    margin: 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+  .brandMark {
+    width: 25px;
+    height: 28px;
+    flex-basis: 25px;
+    background-size: 25px;
+  }
+  .eyebrow {
+    display: none;
+  }
+  h1 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  h1 span {
+    margin-left: 5px;
+    padding-left: 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .topActions {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    width: auto;
+    min-width: 0;
+  }
+  .topActions .gradePicker {
+    flex: 0 1 auto;
+    gap: 3px;
+    width: auto;
+    min-width: 0;
+    min-height: 30px;
+    font-size: 9px;
+  }
+  .topActions .gradePicker select,
+  .topActions .gradePicker:first-child select {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 27px;
+    padding: 0 15px 0 5px;
+    font-size: 9px;
+  }
+  .topActions .utility,
+  .topActions .pauseButton,
+  .topActions .startButton {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 36px;
+    padding-inline: 7px;
+    font-size: 9px;
+  }
+  .topActions .gradeGuide,
+  .topActions .navDivider {
+    display: none;
+  }
+  .topActions #rules,
+  .topActions #sound,
+  .topActions #fullscreen {
+    width: 33px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .topActions .helpIcon {
+    font-size: 10px;
+  }
+  .topActions #soundLabel,
+  .topActions #fullscreenLabel {
+    display: none;
+  }
+  .orientationHint {
+    display: none !important;
+  }
+  .battleBoard {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: clamp(43px, 12.5dvh, 66px) minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    border-radius: 8px;
+  }
+  .battleHud {
+    min-height: 0;
+    padding: 4px 7px;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  }
+  .factionScore {
+    gap: 4px;
+  }
+  .factionIcon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+  }
+  .scoreLabel {
+    gap: 0;
+    font-size: 9px;
+  }
+  .scoreLabel > span {
+    display: none;
+  }
+  .coreMeter {
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .coreMeter > strong {
+    font-size: 11px;
+  }
+  .coreMeter > strong > span {
+    font-size: 8px;
+  }
+  .coreMeter .bar {
+    height: 5px;
+  }
+  .battleClock {
+    transform: scale(0.86);
+  }
+  .clockLabel {
+    font-size: 7px;
+  }
+  .digitalTime {
+    gap: 2px;
+    height: 22px;
+    margin-top: 1px;
+  }
+  .digit {
+    width: 12px;
+    height: 18px;
+  }
+  .clockColon {
+    width: 4px;
+    height: 19px;
+  }
+  .clockColon::before {
+    top: 5px;
+    width: 2px;
+    height: 2px;
+  }
+  .clockColon::after {
+    top: 13px;
+    width: 2px;
+    height: 2px;
+  }
+  .timerTrack {
+    width: 48px;
+    margin-inline: auto;
+  }
+  .zombieMeter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    margin-top: 1px;
+    font-size: 7px;
+  }
+  .zombieMeter b {
+    font-size: 10px;
+  }
+  .threatBars {
+    display: none;
+  }
+  .sceneShell {
+    display: grid;
+    grid-template-rows: clamp(42px, 13dvh, 103px) minmax(0, 1fr) 23px;
+    min-height: 0;
+    padding-top: 0;
+    overflow: hidden;
+  }
+  .skyline {
+    height: clamp(94px, 33dvh, 178px);
+    background-size: auto 100%;
+  }
+  .mapIdentity {
+    display: none;
+  }
+  .readyHint {
+    top: 4px;
+    width: 100%;
+  }
+  .previewTag {
+    padding: 0 4px;
+    font-size: 6px;
+  }
+  .readyHint h2 {
+    margin: 2px 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .readyHint p {
+    font-size: 7px;
+  }
+  .readyHint p span {
+    padding-inline: 2px;
+  }
+  .heroFrame {
+    width: clamp(36px, 11dvh, 95px);
+    height: clamp(36px, 11dvh, 95px);
+  }
+  .heroTag {
+    bottom: 1px;
+    padding-inline: 3px;
+    font-size: 5px;
+    letter-spacing: 0.5px;
+  }
+  .arena {
+    grid-row: 2;
+    height: auto;
+    min-height: 0;
+    margin-inline: 3px;
+    overflow: visible;
+  }
+  .base,
+  .nest {
+    width: 12%;
+  }
+  .coreDevice {
+    width: 40px;
+    height: 40px;
+  }
+  .energyCore {
+    inset: 13px;
+    border-width: 1px;
+  }
+  .orbitOne {
+    border-width: 1px;
+  }
+  .orbitTwo {
+    inset: 4px;
+  }
+  .baseLabel {
+    bottom: 15%;
+    font-size: 7px;
+  }
+  .baseLabel small,
+  .baseLed,
+  .battleStrip > span:last-child {
+    display: none;
+  }
+  .battleStrip {
+    grid-row: 3;
+    min-height: 0;
+    padding: 3px 7px;
+  }
+  .feed {
+    font-size: 8px;
+  }
+  .teams {
+    display: contents;
+  }
+  .playerPanel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border-radius: 8px;
+  }
+  .playerPanel.guardian {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .playerPanel.zombie {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .panelHead {
+    flex: 0 0 auto;
+    min-height: 35px;
+    padding: 4px 7px;
+  }
+  .playerTitle {
+    gap: 5px;
+    min-width: 0;
+  }
+  .playerIcon {
+    width: 18px;
+    height: 18px;
+  }
+  .playerTitle h2 {
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .playerTitle h2 > span {
+    margin-left: 3px;
+    padding: 1px 3px;
+    font-size: 7px;
+  }
+  .playerTitle p {
+    display: none;
+  }
+  .wordScore {
+    gap: 3px;
+  }
+  .wordScore b {
+    font-size: 21px;
+  }
+  .wordScore > span {
+    font-size: 7px;
+  }
+  .playerBody {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: 2px 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .routeBlock {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 5px;
+    padding-bottom: 0;
+  }
+  .fieldLabel {
+    font-size: 8px;
+  }
+  .routes {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+  }
+  .route {
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(20px, 6.5dvh, 26px);
+    font-size: 10px;
+  }
+  .route::after {
+    width: 12px;
+    height: 12px;
+    font-size: 7px;
+  }
+  .energyMeter {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+    font-size: 8px;
+  }
+  .loadoutCount {
+    display: none;
+  }
+  .challenge {
+    flex: 0 0 auto;
+    padding: 4px 5px;
+  }
+  .wordPrompt {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 28px;
+    gap: 2px 5px;
+  }
+  .hintGlyph {
+    grid-row: 1 / 3;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .hint {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: clamp(11px, 1.45vw, 16px);
+    line-height: 1.15;
+  }
+  .tier {
+    grid-column: 2;
+    grid-row: 2;
+    margin-left: 0;
+    overflow: hidden;
+    font-size: 8px;
+    text-overflow: ellipsis;
+  }
+  .reviewBadge {
+    grid-column: 2;
+  }
+  .speakButton {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .wordLine {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    min-height: 0;
+    gap: 0;
+  }
+  .word {
+    flex: 0 0 auto;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 1px;
+  }
+  .letter {
+    flex: 0 1 25px;
+    width: 25px;
+    height: 30px;
+    font-size: 20px;
+  }
+  .letter.fixed {
+    flex-basis: 14px;
+    width: 14px;
+  }
+  .word.compact .letter {
+    flex-basis: 21px;
+    width: 21px;
+    height: 28px;
+    font-size: 18px;
+  }
+  .word.compact .letter.fixed {
+    flex-basis: 13px;
+    width: 13px;
+  }
+  .word.veryCompact .letter {
+    flex-basis: 12px;
+    width: 12px;
+    height: 19px;
+    font-size: 12px;
+  }
+  .word.veryCompact .letter.fixed {
+    flex-basis: 8px;
+    width: 8px;
+  }
+  .word.veryCompact {
+    flex-wrap: wrap;
+  }
+  .reward {
+    flex: 0 0 auto;
+  }
+  .reward > span {
+    display: none;
+  }
+  .rewardSprite {
+    width: 22px;
+    height: 18px;
+  }
+  .answerArea {
+    display: block;
+    flex: 0 0 auto;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: clamp(33px, 10.75dvh, 52px);
+    align-content: start;
+    gap: 4px;
+    min-height: 0;
+  }
+  .choices:has(.choice:nth-child(16)) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: clamp(21px, 7dvh, 30px);
+    gap: 3px;
+  }
+  .choices:has(.choice:nth-child(25)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: clamp(20px, 6.2dvh, 26px);
+    gap: 2px;
+  }
+  .playerPanel.denseWord .word.veryCompact .letter {
+    flex-basis: 10px;
+    width: 10px;
+    height: 17px;
+    font-size: 10px;
+  }
+  .playerPanel.denseWord .word.veryCompact .letter.fixed {
+    flex-basis: 7px;
+    width: 7px;
+  }
+  .playerPanel.denseWord .wordPrompt {
+    grid-template-columns: minmax(0, 1fr) 23px;
+    gap: 0 3px;
+  }
+  .playerPanel.denseWord .hintGlyph,
+  .playerPanel.denseWord .tier {
+    display: none;
+  }
+  .playerPanel.denseWord .hint {
+    grid-column: 1;
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .playerPanel.denseWord .speakButton {
+    grid-column: 2;
+    grid-row: 1;
+    width: 23px;
+    height: 23px;
+  }
+  .playerPanel.denseWord .reward {
+    display: none;
+  }
+  .playerPanel.denseWord .choices {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: 17px;
+    gap: 2px;
+  }
+  .playerPanel.denseWord .choice {
+    font-size: 11px;
+  }
+  .choice {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    font-size: clamp(13px, 3.2vw, 18px);
+  }
+  .undoButton {
+    position: absolute;
+    right: 7px;
+    bottom: 6px;
+    width: 34px;
+    height: 33px;
+    font-size: 17px;
+  }
+  .statusLine {
+    flex: 0 0 auto;
+    min-height: 10px;
+    margin-top: auto;
+    padding-right: 35px;
+  }
+  .awaitingDeployment .statusLine {
+    display: none;
+  }
+  .playerPanel.correct .answerArea,
+  .playerPanel.wrong .answerArea {
+    display: none;
+  }
+  .statusLine .status {
+    overflow: hidden;
+    font-size: 7px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .letterCounter {
+    flex-shrink: 0;
+    font-size: 7px;
+  }
+  .deployArea {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 3px;
+  }
+  .deployOptions,
+  .zombie .deployOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .deployChoice {
+    grid-template-columns: 20px minmax(0, 1fr);
+    min-height: 29px;
+    padding: 2px 3px;
+  }
+  .deployChoice .sprite {
+    width: 20px;
+    height: 17px;
+  }
+  .deployChoice span {
+    font-size: 8px;
+  }
+  .deployChoice b {
+    font-size: 7px;
+  }
+  .deployFooter {
+    min-height: 19px;
+    gap: 4px;
+    font-size: 8px;
+  }
+  .skipDeploy {
+    min-height: 22px;
+    padding-inline: 5px;
+    font-size: 8px;
+  }
+  .footer {
+    display: none;
+  }
+  .playing .playerPanel .statusLine {
+    display: none;
+  }
+  .wordFeedback {
+    gap: 4px;
+    min-height: 23px;
+    margin-top: 3px;
+    padding: 2px 4px;
+  }
+  .wordFeedback > i {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+    font-size: 9px;
+  }
+  .wordFeedback strong {
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+  .wordFeedback > span {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wordFeedback em,
+  .wordFeedback button {
+    display: none;
+  }
+  .unit,
+  .demoUnit {
+    width: clamp(34px, 10dvh, 48px);
+    height: clamp(28px, 8.2dvh, 40px);
+  }
+  .unit .sprite,
+  .demoUnit .sprite {
+    width: clamp(34px, 10dvh, 48px);
+    height: calc(clamp(34px, 10dvh, 48px) * 40 / 48);
+  }
+  .hp {
+    left: 20%;
+    width: 60%;
+  }
+  .demoUnit::before {
+    left: 23%;
+    width: 53%;
+  }
+  .demoZombie::before {
+    width: 42%;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 760px) {
+  .app {
+    grid-template-columns: minmax(0, 0.88fr) minmax(184px, 1.24fr) minmax(0, 0.88fr);
+  }
+  .topbar {
+    gap: 5px;
+  }
+  .brandMark {
+    display: none;
+  }
+  .topActions .gradePicker {
+    font-size: 0;
+  }
+  .topActions .gradePicker select,
+  .topActions .gradePicker:first-child select {
+    flex: 0 0 auto;
+    width: 58px;
+    padding-right: 12px;
+    padding-left: 3px;
+    font-size: 8px;
+  }
+  .topActions #mode {
+    width: 54px;
+  }
+  .topActions #map {
+    width: 72px;
+  }
+  .topActions .pauseButton,
+  .topActions .startButton {
+    padding-inline: 5px;
+    font-size: 8px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -4045,6 +4821,14 @@ body[data-map="ember"] .weatherFx::after {
           </button>
         </nav>
       </header>
+
+      <aside class="orientationHint" aria-label="手机横屏对战提示">
+        <span aria-hidden="true">↻</span>
+        <div>
+          <strong>手机横过来，双方和战场同时可见</strong>
+          <small>守护者在左，突围队在右，中间实时显示攻防。</small>
+        </div>
+      </aside>
 
       <section class="battleBoard" aria-label="五路攻防战场">
         <div class="battleHud">
@@ -4864,6 +5648,9 @@ function renderQuestion(side) {
   const q = s.q,
     prefix = q.entry.w.slice(0, q.prefixLength);
   const word = $(side + "Word");
+  document
+    .querySelector(".playerPanel." + side)
+    .classList.toggle("denseWord", q.entry.w.length >= 24);
   word.innerHTML = "";
   word.classList.remove("hasCorrection");
   word.classList.toggle("compact", q.entry.w.length >= 9);
@@ -6288,6 +7075,15 @@ document.addEventListener("keydown", (e) => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && state.started && !state.paused && !state.over)
+    $("pause").click();
+});
+window.addEventListener("orientationchange", () => {
+  if (
+    window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches &&
+    state.started &&
+    !state.paused &&
+    !state.over
+  )
     $("pause").click();
 });
 let soundEnabled = false,
