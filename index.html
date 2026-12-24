@@ -7127,8 +7127,12 @@ $("tryLandscape").addEventListener("click", async () => {
     button.textContent = "已请求横屏";
     status.textContent =
       "浏览器已接受横屏请求。若画面仍是竖屏，请检查手机系统的自动旋转设置。";
-  } catch {
-    if (!alreadyFullscreen && enteredFullscreen) {
+  } catch (error) {
+    if (
+      !alreadyFullscreen &&
+      enteredFullscreen &&
+      error.name === "NotAllowedError"
+    ) {
       button.textContent = "锁定横屏";
       status.textContent = "浏览器已进入全屏，请再点一次“锁定横屏”完成方向请求。";
     } else {
