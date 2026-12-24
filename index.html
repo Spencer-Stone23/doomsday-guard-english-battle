@@ -5257,7 +5257,7 @@ body[data-map="ember"] .weatherFx::after {
         </p>
         <h3>两分钟，谁能赢？</h3>
         <p>
-          基地耐久由战斗强度决定。耐久归零时突围队立即获胜。时间结束且基地仍有耐久时，守护者曾成功部署武器就获胜；若守护者没有部署武器、但僵尸出击过，则突围队获胜；双方都没有部署单位时本局无胜负。战场会改变天空、地表、基地灯光与环境氛围，不影响战斗数值。
+          基地耐久由战斗强度决定。耐久归零时突围队立即获胜。两分钟结束时，若守护者没有答对过单词而突围队已经答对，突围队获胜；双方都没有答对则本局无胜负。守护者答对过单词后，按基地剩余耐久结算：剩余不超过一半，突围队获胜；剩余达到四分之三，守护方获胜；介于两者之间则平局。战场会改变天空、地表、基地灯光与环境氛围，不影响战斗数值。
         </p>
         <h3>出题难度与能量</h3>
         <div class="rewardTable">
@@ -5565,7 +5565,6 @@ const state = {
   projectiles: [],
   defeated: 0,
   spawned: 0,
-  weaponSpawned: 0,
   last: 0,
   warningMarks: new Set(),
   coreWarning: false,
@@ -6128,7 +6127,6 @@ function spawnWeapon(tierOrKey, lane) {
     u = buildUnit("guardian", d, d.name, d.hp, lane, weaponSlot(lane), tier);
   u.weaponKey = k;
   state.weapons.push(u);
-  state.weaponSpawned++;
   spawnBurst("guardian", u.x, lane);
   updateRouteCounts("guardian");
   renderCounts();
@@ -6518,11 +6516,19 @@ function beginBattle() {
 }
 function finishTimedBattle() {
   if (state.baseHp <= 0) return endGame("☣ 僵尸突围成功", "zombie");
-  if (state.weaponSpawned > 0)
-    return endGame("🛡 守护成功 · 核心存活", "guardian");
-  if (state.spawned > 0)
-    return endGame("☣ 防线失守 · 突围队胜", "zombie");
-  return endGame("⚠ 双方均未部署单位 · 本局无胜负", "none");
+  const guardianAnswered = state.guardian.score > 0;
+  const zombieAnswered = state.zombie.score > 0;
+  if (!guardianAnswered && zombieAnswered)
+    return endGame("☣ 突围获胜 · 防线未应战", "zombie");
+  if (!guardianAnswered && !zombieAnswered)
+    return endGame("⚠ 双方未完成拼词 · 本局无胜负", "none");
+
+  const remainingRatio = state.baseHp / maxBaseHp();
+  if (remainingRatio <= 0.5)
+    return endGame("☣ 突围获胜 · 基地重创", "zombie");
+  if (remainingRatio >= 0.75)
+    return endGame("🛡 守护成功 · 核心稳固", "guardian");
+  return endGame("⚔ 战局平局 · 胜负未分", "none");
 }
 function accuracy(player) {
   return player.attempts
@@ -6622,10 +6628,14 @@ function endGame(
     winner === "zombie" && state.baseHp <= 0
       ? "僵尸突破了基地防线，基地耐久归零。"
       : winner === "guardian"
-        ? "守护者至少完成一个单词，基地撑过了两分钟突围。"
+        ? "守护者完成过拼词。两分钟结束时，基地剩余耐久达到四分之三。"
         : winner === "zombie"
-          ? "守护者没有完成单词，突围队已成功拼出单词。"
-          : "双方都没有完成拼词，本局不判胜。",
+          ? state.guardian.score === 0
+            ? "突围队已完成拼词，守护者没有答对单词。"
+            : "两分钟结束时，基地剩余耐久不超过一半，突围方获胜。"
+          : state.guardian.score === 0 && state.zombie.score === 0
+            ? "双方都没有完成拼词，本局不判胜。"
+            : "两分钟结束时，基地剩余耐久介于一半与四分之三之间，判定平局。",
   );
   setText(
     "summary",
@@ -6714,7 +6724,6 @@ function reset() {
   state.over = false;
   state.started = false;
   state.spawned = 0;
-  state.weaponSpawned = 0;
   state.defeated = 0;
   state.warningMarks = new Set();
   state.coreWarning = false;
