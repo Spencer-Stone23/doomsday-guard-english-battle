@@ -3972,7 +3972,7 @@ body[data-map="ember"] .weatherFx::after {
 .orientationHint {
   display: none;
 }
-@media (max-width: 700px) and (orientation: portrait) {
+@media (orientation: portrait) and (pointer: coarse) {
   .orientationHint {
     position: fixed;
     z-index: 1000;
@@ -7079,7 +7079,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("orientationchange", () => {
   if (
-    window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches &&
+    window.matchMedia("(orientation: portrait) and (pointer: coarse)").matches &&
     state.started &&
     !state.paused &&
     !state.over
